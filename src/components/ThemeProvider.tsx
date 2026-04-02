@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState } from 'react';
-import { Palette, Mode, applyColorTheme, isValidPalette } from '../lib/colorSystem';
+import { Palette, applyColorTheme, isValidPalette } from '../lib/colorSystem';
 
 type Theme = 'dark' | 'light' | 'system';
 

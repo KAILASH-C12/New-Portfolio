@@ -1,7 +1,6 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { GitHubCalendar } from 'react-github-calendar';
-import { Github, Code2, ExternalLink, Star, Trophy, CheckCircle2, Award, Calendar } from 'lucide-react';
+import { Github, Code2, ExternalLink, Star, Trophy, CheckCircle2, Calendar } from 'lucide-react';
 
 const profilePic = new URL('../assets/mainpic.png', import.meta.url).href;
 

@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { GraduationCap, School, MapPin, Calendar, CheckCircle2 } from 'lucide-react';
 

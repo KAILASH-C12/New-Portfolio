@@ -112,7 +112,7 @@ const About = () => {
                 { label: 'Experience', value: 'Internship' },
                 { label: 'Projects', value: '10+' },
                 { label: 'DSA Solved', value: '700+' },
-              ].map((stat, i) => (
+              ].map((stat) => (
                 <MagneticButton key={stat.label}>
                   <div className="space-y-1">
                     <p className="text-foreground/50 text-sm uppercase tracking-wider">{stat.label}</p>

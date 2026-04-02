@@ -1,247 +1,275 @@
-import { motion } from 'framer-motion';
-import { useInView } from 'react-intersection-observer';
-import { Card, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { ExternalLink, Github, Eye } from 'lucide-react';
-import QUICKAI from '../assets/quickai.png';
-import SMARTRES from '../assets/smartresume.png';
-import IMDB from '../assets/imdb.png';
-import PROPERTY from '../assets/property.png';
-import HOSPITAL from '../assets/hospital.png';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Github, ExternalLink, ArrowRight } from 'lucide-react';
+import { FaReact, FaNodeJs, FaDocker, FaCode } from 'react-icons/fa';
+import { SiExpress, SiPostgresql, SiRedis, SiWebrtc, SiMongodb, SiTailwindcss, SiTypescript, SiFirebase, SiRedux, SiOpenai, SiNextdotjs, SiJsonwebtokens } from 'react-icons/si';
+import GradientText from './GradientText';
 
+const techIcons: Record<string, React.ElementType> = {
+  "React.js": FaReact,
+  "Node.js": FaNodeJs,
+  "Express.js": SiExpress,
+  "PostgreSQL": SiPostgresql,
+  "Redis": SiRedis,
+  "WebRTC": SiWebrtc,
+  "Yjs": FaCode,
+  "Docker": FaDocker,
+  "MongoDB": SiMongodb,
+  "Tailwind CSS": SiTailwindcss,
+  "Clerk": FaCode,
+  "TypeScript": SiTypescript,
+  "Firebase": SiFirebase,
+  "Redux": SiRedux,
+  "OpenAI API": SiOpenai,
+  "JWT Auth": SiJsonwebtokens,
+  "Next.js": SiNextdotjs
+};
+
+const projects = [
+  {
+    title: "Remote Work Collaboration Suite",
+    date: "March 2026",
+    description: "A comprehensive real-time collaboration platform featuring document editing, video calls, interactive whiteboards, task boards, and team chat for seamless remote workflows.",
+    tech: ["React.js", "Node.js", "Express.js", "PostgreSQL", "Redis", "WebRTC", "Yjs", "Docker"],
+    github: "https://github.com/KAILASH-C12",
+    live: "",
+    image: "/images/RemoteSuite.png",
+    details: [
+      "CRDT implementation via Yjs for real-time document sync",
+      "WebRTC for low-latency peer-to-peer video calls (10+ peers)",
+      "Sub-200ms latency optimized with Redis and WebSockets"
+    ]
+  },
+  {
+    title: "LeatherCAD - Leather Design Simulation",
+    date: "November 2025",
+    description: "Full-stack simulation platform for custom leather product design. features advanced state management for product customization and integrated ordering workflows.",
+    tech: ["React.js", "Express.js", "Node.js", "MongoDB", "Tailwind CSS", "Clerk"],
+    github: "https://github.com/KAILASH-C12/LeatherCAD",
+    live: "https://leather-cad.vercel.app/",
+    image: "/images/LeatherCAD.png",
+    details: [
+      "Role-based dashboards for Users, Designers, and Admins",
+      "Dynamic 2D/3D product preview engine",
+      "Secure authentication and payment gateway integration"
+    ]
+  },
+  {
+    title: "ProdHouse",
+    date: "January 2026",
+    description: "Modern production house management platform enabling seamless project tracking, resource allocation, and team collaboration for creative teams and production workflows.",
+    tech: ["React.js", "TypeScript", "Firebase", "Tailwind CSS", "Redux"],
+    github: "https://github.com/KAILASH-C12/ProdHouse-Animated",
+    live: "https://prod-house-animated.vercel.app/",
+    image: "/images/prodhouse.png",
+    details: [
+      "Real-time project status tracking and updates",
+      "Team collaboration with task assignment system",
+      "Resource management and scheduling tools"
+    ]
+  },
+  {
+    title: "Smart Resume Maker",
+    date: "February 2025",
+    description: "AI-powered resume builder that helps users create professional, ATS-optimized resumes with intelligent suggestions and real-time preview capabilities.",
+    tech: ["React.js", "Node.js", "OpenAI API", "MongoDB", "JWT Auth"],
+    github: "https://github.com/KAILASH-C12/Smart-Resume-Maker",
+    live: "https://v0-smart-resume-builder-phi.vercel.app/",
+    image: "/images/smartresume.png",
+    details: [
+      "AI-powered content suggestions and optimization",
+      "ATS-optimized template designs",
+      "Real-time preview and PDF export functionality"
+    ]
+  },
+  {
+    title: "Quick AI",
+    date: "December 2025",
+    description: "Intelligent AI assistant platform providing quick answers, code generation, and productivity enhancement tools with a beautiful, intuitive interface.",
+    tech: ["React.js", "TypeScript", "OpenAI API", "Tailwind CSS", "Next.js"],
+    github: "https://github.com/KAILASH-C12",
+    live: "https://quickai-lac.vercel.app/",
+    image: "/images/quickai.png",
+    details: [
+      "Real-time AI response streaming",
+      "Multi-modal support (text, code, images)",
+      "Conversation history and bookmarking"
+    ]
+  }
+];
 
 const Projects = () => {
-  const [ref, inView] = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  });
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { y: 50, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: { duration: 0.8, ease: 'easeOut' },
-    },
-  };
-
-  const projects = [
-    {
-      title: 'Quick AI',
-      description: 'A full-stack SaaS application using PERN, designed to help users generate AI-powered articles, blog titles, and images seamlessly. The app features secure authentication and subscription management via Clerk, a scalable PostgreSQL database hosted on Neon, image hosting through Cloudinary, and content generation powered by Google Gemini and ClipDrop APIs',
-      image: QUICKAI,
-      technologies: ['React', 'Node.js', 'PostgressAQL', 'Clerk AI', 'Neon', 'Cloudinary', 'Gemini', 'ClipDrop'],
-      githubUrl: 'https://github.com/KAILASH-C12/QUICKAI',
-      liveUrl: 'https://quickai-lac.vercel.app',
-      category: 'Full Stack',
-    },
-    {
-      title: 'Smart Resume Maker',
-      description: 'A web application that allows users to create AI-assisted resumes and content effortlessly.The responsive React frontend ensures smooth interactions and an intuitive user experience.',
-      image: SMARTRES,
-      technologies: ['React.js', 'JavaScript', 'Tailwind', 'API Integration'],
-      githubUrl: 'https://github.com/KAILASH-C12/Smart-Resume-Maker',
-      liveUrl: 'https://v0-smart-resume-builder-phi.vercel.app/',
-      category: 'Web App',
-    },
-    {
-      title: 'Imdb Movies',
-      description: 'Built a responsive movie listing website using React, Vite, and Axios, integrated with the TMDB API. The app features pagination for smooth navigation, a personal watchlist with add/remove functionality, and filters by genre, rating, and popularity',
-      image: IMDB,
-      technologies: ['React.js', 'React Router', 'TMDB API', 'Axios'],
-      githubUrl: 'https://github.com/KAILASH-C12/Imdb_movies',
-      liveUrl: '#',
-      category: 'Web App',
-    },
-    {
-      title: 'KC Property Market',
-      description: 'A React-based web application for managing property listings, allowing users to add, delete, buy, and sell properties seamlessly. The app features a responsive and intuitive interface, dynamic state management, and efficient handling of property data',
-      image: PROPERTY,
-      technologies: ['React.js', 'Axios', 'Tailwind Css', 'React Router'],
-      githubUrl: 'https://github.com/KAILASH-C12/propertymarket',
-      liveUrl: '#',
-      category: 'Web App',
-    },
-    {
-      title: 'Hospital Hub',
-      description: 'A Next.js web application provides a centralized platform for managing hospital services. Users can browse departments, book appointments, and access healthcare information seamlessly.',
-      image: HOSPITAL,
-      technologies: ['Next.js', 'Frontend', 'TypeScript', 'Redis'],
-      githubUrl: 'https://github.com/KAILASH-C12/Hospital-Hub',
-      liveUrl: 'https://v0-enhance-astonishing-website.vercel.app/',
-      category: 'Web App',
-    },
-    {
-      title: 'Xoom',
-      description: 'A real-time web application that enables video calls, live chat, and collaborative whiteboarding. Users can communicate seamlessly while sharing ideas visually, making it ideal for team collaboration, online classes, and virtual meetings',
-      image: 'https://images.pexels.com/photos/265087/pexels-photo-265087.jpeg?auto=compress&cs=tinysrgb&w=800',
-      technologies: ['React', 'Express.js', 'MongoDB', 'Docker' ,'Websockets' , 'Socket.io'],
-      githubUrl: '#',
-      liveUrl: '#',
-      category: 'VC and Web App',
-    },
-  ];
+  const [expandedIdx, setExpandedIdx] = useState<number | null>(null);
 
   return (
-    <section id="projects" className="py-20 relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-accent/10 to-transparent" />
-      
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <motion.div
-          ref={ref}
-          variants={containerVariants}
-          initial="hidden"
-          animate={inView ? 'visible' : 'hidden'}
-          className="space-y-12"
-        >
-          {/* Section Header */}
-          <motion.div variants={itemVariants} className="text-center space-y-4">
-            <h2 className="text-4xl md:text-5xl font-bold">
-              My <span className="bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent">Projects</span>
-            </h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              A showcase of my recent work and creative projects
-            </p>
-          </motion.div>
-
-          {/* Projects Grid */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {projects.map((project, index) => (
-              <motion.div
-                key={project.title}
-                variants={itemVariants}
-                whileHover={{ y: -10 }}
-                className="group"
+    <section id="projects" className="py-24">
+      <div className="container mx-auto px-6">
+        <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+          <div className="space-y-4">
+            <motion.h3
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="text-accent font-heading font-semibold tracking-widest uppercase text-sm"
+            >
+              Portfolio
+            </motion.h3>
+            <motion.h2
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="text-4xl md:text-5xl font-heading font-bold text-foreground"
+            >
+              Featured <GradientText
+                colors={['#4A90E2', '#B0A0FF', '#4A90E2']}
+                animationSpeed={8}
+                className="text-4xl md:text-5xl font-heading font-bold"
               >
-                <Card className="h-full bg-card/50 backdrop-blur-sm border-border/50 hover:bg-card/70 transition-all duration-500 hover:shadow-2xl overflow-hidden">
-                  <div className="relative overflow-hidden">
-                    <motion.img
-                      src={project.image}
-                      alt={project.title}
-                      className="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110"
-                      whileHover={{ scale: 1.05 }}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                    
-                    {/* Project Category */}
-                    <motion.div
-                      initial={{ opacity: 0, y: 20 }}
-                      whileHover={{ opacity: 1, y: 0 }}
-                      className="absolute top-4 right-4"
-                    >
-                      <Badge variant="secondary" className="bg-white/90 text-black">
-                        {project.category}
-                      </Badge>
-                    </motion.div>
+                Projects.
+              </GradientText>
+            </motion.h2>
+          </div>
+          
+          <motion.a
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            href="https://github.com/KAILASH-C12"
+            target="_blank"
+            className="flex items-center gap-2 text-foreground/60 hover:text-accent transition-colors group"
+          >
+            View all on GitHub <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+          </motion.a>
+        </div>
 
-                    {/* Hover Actions */}
-                    <motion.div
-                      initial={{ opacity: 0, y: 20 }}
-                      whileHover={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.1 }}
-                      className="absolute bottom-4 left-4 right-4 flex space-x-2"
-                    >
-                      <Button size="sm" variant="secondary" className="flex-1">
-                        <Eye size={16} className="mr-2" />
-                        Preview
-                      </Button>
-                      <Button size="sm" variant="outline" className="bg-white/10 border-white/20">
-                        <Github size={16} />
-                      </Button>
-                    </motion.div>
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-12">
+          {projects.map((project, idx) => {
+            const isLastOdd = idx === projects.length - 1 && projects.length % 2 !== 0;
+            return (
+            <motion.div
+              key={project.title}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: idx * 0.15 }}
+              className={isLastOdd ? 'xl:col-span-2 xl:w-[calc(50%-1.5rem)] xl:mx-auto w-full' : ''}
+            >
+              <div 
+                className={`relative rounded-3xl overflow-hidden bg-card border backdrop-blur-xl transition-all duration-500 group h-full flex flex-col ${
+                  expandedIdx === idx 
+                    ? 'border-accent/80 shadow-[0_0_30px_rgba(74,144,226,0.15)] scale-[1.02]' 
+                    : 'border-border/30 hover:border-accent/50 hover:-translate-y-1'
+                }`}
+              >
+                {/* Image Container */}
+                <div 
+                  className="relative aspect-[16/9] overflow-hidden bg-background/50 cursor-pointer"
+                  onClick={() => setExpandedIdx(expandedIdx === idx ? null : idx)}
+                >
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src = `https://via.placeholder.com/800x450?text=${project.title}`;
+                    }}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-card via-card/40 to-transparent opacity-60 pointer-events-none" />
+                </div>
+
+                {/* Content Container */}
+                <div className="p-8 md:p-10 flex-1 flex flex-col">
+                  <div 
+                    className="cursor-pointer"
+                    onClick={() => setExpandedIdx(expandedIdx === idx ? null : idx)}
+                  >
+                    <div className="inline-flex px-4 py-1.5 rounded-full bg-accent/15 border border-accent/30 text-accent text-xs font-bold uppercase tracking-widest mb-6 w-fit">
+                      {project.date}
+                    </div>
+                    
+                    <h3 className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-3 group-hover:text-accent transition-colors">
+                      {project.title}
+                    </h3>
+                    
+                    <p className="text-foreground/70 text-base mb-6 leading-relaxed">
+                      {project.description}
+                    </p>
                   </div>
 
-                  <CardContent className="p-6 space-y-4">
-                    <div className="space-y-2">
-                      <h3 className="text-xl font-semibold group-hover:text-primary transition-colors">
-                        {project.title}
-                      </h3>
-                      <p className="text-muted-foreground text-sm leading-relaxed line-clamp-3">
-                        {project.description}
-                      </p>
-                    </div>
-
-                    {/* Technologies */}
-                    <div className="flex flex-wrap gap-2">
-                      {project.technologies.map((tech) => (
-                        <motion.div
-                          key={tech}
-                          whileHover={{ scale: 1.05 }}
-                          whileTap={{ scale: 0.95 }}
-                        >
-                          <Badge variant="outline" className="text-xs">
-                            {tech}
-                          </Badge>
-                        </motion.div>
-                      ))}
-                    </div>
-
-                    {/* Action Buttons */}
-                    <div className="flex space-x-3 pt-2">
-                      {/* <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-                        <Button 
-                          size="sm" 
-                          className="flex-1 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700"
-                        >
-                          <ExternalLink size={16} className="mr-2" />
-                          Live Demo
-                        </Button>
+                  {/* Details - collapsible on click */}
+                  <AnimatePresence>
+                    {expandedIdx === idx && (
+                      <motion.div 
+                        initial={{ opacity: 0, height: 0, marginTop: 0 }}
+                        animate={{ opacity: 1, height: 'auto', marginTop: 16 }}
+                        exit={{ opacity: 0, height: 0, marginTop: 0 }}
+                        className="overflow-hidden mb-6 cursor-pointer"
+                        onClick={() => setExpandedIdx(expandedIdx === idx ? null : idx)}
+                      >
+                        <div className="space-y-3 pb-2">
+                          {project.details.map((detail, i) => (
+                            <div key={i} className="flex items-start gap-2 text-sm text-foreground/80">
+                              <div className="mt-1.5 w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
+                              <span>{detail}</span>
+                            </div>
+                          ))}
+                        </div>
                       </motion.div>
-                      
-                      <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-                        <Button size="sm" variant="outline" className="aspect-square p-0">
-                          <Github size={16} />
-                        </Button>
-                      </motion.div> */}
-                      <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-  <Button asChild size="sm" className="flex-1 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700">
-    <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center">
-      <ExternalLink size={16} className="mr-2" />
-      Live Demo
-    </a>
-  </Button>
-</motion.div>
+                    )}
+                  </AnimatePresence>
 
-<motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-  <Button asChild size="sm" variant="outline" className="aspect-square p-0">
-    <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center">
-      <Github size={16} />
-    </a>
-  </Button>
-</motion.div>
+                  {/* Tech Stack */}
+                  <div className="flex flex-wrap gap-2 mb-6">
+                    {project.tech.map(t => {
+                      const Icon = techIcons[t] || FaCode;
+                      return (
+                        <div key={t} className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-background/50 border border-border/40 text-foreground/70 hover:text-accent hover:border-accent/40 transition-colors text-xs font-medium group/tech">
+                          <Icon className="text-[14px] group-hover/tech:scale-110 transition-transform" />
+                          <span>{t}</span>
+                        </div>
+                      );
+                    })}
+                  </div>
 
-                    </div>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
-          </div>
-
-          {/* View More Projects */}
-          <motion.div variants={itemVariants} className="text-center">
-            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-              <Button 
-                size="lg" 
-                variant="outline" 
-                className="px-8 py-3 rounded-full font-medium"
-              >
-                View All Projects
-                <ExternalLink size={16} className="ml-2" />
-              </Button>
+                  {/* Links */}
+                  <div className="flex items-center gap-4 pt-6 border-t border-border/30 mt-auto" onClickCapture={(e) => e.stopPropagation()}>
+                    <motion.a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      whileHover={{ scale: 1.05, y: -2 }}
+                      whileTap={{ scale: 0.95 }}
+                      className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-accent/15 hover:bg-accent/30 border border-accent/40 hover:border-accent/70 text-accent rounded-lg transition-all duration-300 font-semibold text-sm shadow-sm hover:shadow-[0_0_20px_rgba(74,144,226,0.3)] cursor-pointer group/btn"
+                    >
+                      <Github size={16} className="group-hover/btn:scale-110 transition-transform duration-300" /> Code
+                    </motion.a>
+                    
+                    <motion.a
+                      href={project.live || '#'}
+                      target={project.live ? '_blank' : '_self'}
+                      rel="noopener noreferrer"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        if (!project.live) e.preventDefault();
+                      }}
+                      whileHover={project.live ? { scale: 1.05, y: -2 } : {}}
+                      whileTap={project.live ? { scale: 0.95 } : {}}
+                      className={`flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg transition-all duration-300 font-semibold text-sm ${
+                        project.live 
+                          ? 'bg-accent hover:bg-accent/85 text-background shadow-sm hover:shadow-[0_0_20px_rgba(74,144,226,0.4)] cursor-pointer group/live-btn' 
+                          : 'bg-accent/20 text-accent/50 cursor-not-allowed opacity-60'
+                      }`}
+                    >
+                      <ExternalLink size={16} className={project.live ? 'group-hover/live-btn:scale-110 transition-transform duration-300' : ''} /> {project.live ? 'Live' : 'No Link'}
+                    </motion.a>
+                  </div>
+                </div>
+              </div>
             </motion.div>
-          </motion.div>
-        </motion.div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

@@ -22,7 +22,7 @@ const LoadingScreen = () => {
               transition={{ duration: 2, repeat: Infinity, ease: 'linear' }}
               className="rounded-full bg-gradient-to-r from-blue-500 to-purple-600 p-4"
             >
-              <Code2 size={48} className="text-white" />
+              <Code2 size={48} className="text-foreground" />
             </motion.div>
             <motion.div
               animate={{ 
